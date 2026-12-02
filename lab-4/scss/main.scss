@@ -1,0 +1,10 @@
+// =========================================================
+// main.scss — точка входу. Компіляція:
+//   npx sass scss/main.scss css/main.css
+// Partials (_*.scss) окремо не компілюються.
+// =========================================================
+@use "variables";
+@use "mixins";
+@use "base";
+@use "layout";
+@use "components";

@@ -1,0 +1,194 @@
+// =========================================================
+// _sensors.scss — картки датчиків, статуси, форма вимірювання
+// =========================================================
+@use "sass:list";
+@use "variables" as v;
+@use "mixins" as m;
+
+$status-colors: (
+  "normal": (v.$color-success, v.$color-success-bg),
+  "warning": (v.$color-warning, v.$color-warning-bg),
+  "critical": (v.$color-danger, v.$color-danger-bg)
+);
+
+$icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7a' stroke-width='2'%3E%3Cpath d='M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E");
+$icon-building: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7a' stroke-width='2'%3E%3Crect x='4' y='3' width='11' height='18'/%3E%3Cpath d='M15 9h5v12h-5M8 7h3M8 11h3M8 15h3'/%3E%3C/svg%3E");
+$icon-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7a' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 10v4M7 7v10M11 4v16M15 8v8M19 10v4'/%3E%3C/svg%3E");
+
+@mixin icon-before($icon) {
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    background: $icon center / contain no-repeat;
+  }
+}
+
+.sensors__summary {
+  margin-bottom: v.$space-md;
+  padding: v.$space-sm 12px;
+  border-left: 4px solid v.$color-primary;
+  background: v.$color-surface;
+  font-size: v.$font-size-sm;
+}
+
+.sensor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: v.$space-md;
+}
+
+.sensor-card {
+  @include m.surface(v.$color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: v.$space-md;
+  border-left-width: 4px;
+  box-shadow: 0 1px 3px rgba(20, 33, 61, 0.06);
+  transition: transform v.$transition, box-shadow v.$transition;
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(20, 33, 61, 0.1);
+    transform: translateY(-2px);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$space-sm;
+  }
+
+  &__id {
+    font-size: 20px;
+  }
+
+  &__district,
+  &__location,
+  &__level {
+    display: flex;
+    align-items: center;
+    gap: v.$space-sm;
+    margin: 0;
+    color: v.$color-text-soft;
+    font-size: v.$font-size-sm;
+  }
+
+  &__district {
+    @include icon-before($icon-pin);
+  }
+
+  &__location {
+    @include icon-before($icon-building);
+  }
+
+  &__level {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid v.$color-border;
+    @include icon-before($icon-wave);
+  }
+
+  &__value {
+    font-size: 18px;
+  }
+
+  &__battery,
+  &__history {
+    margin: 0;
+    color: v.$color-muted;
+    font-size: v.$font-size-xs;
+  }
+
+  &__battery--low {
+    color: v.$color-danger;
+  }
+}
+
+// Статусні класи: .normal / .warning / .critical (+ кольори пігулки та рівня)
+@each $status, $colors in $status-colors {
+  .sensor-card.#{$status} {
+    border-left-color: list.nth($colors, 1);
+  }
+
+  .status-pill--#{$status} {
+    background: list.nth($colors, 2);
+    color: list.nth($colors, 1);
+  }
+
+  .sensor-card__value--#{$status} {
+    color: list.nth($colors, 1);
+  }
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: v.$radius-pill;
+  font-size: v.$font-size-xs;
+  font-weight: 600;
+
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+// ---------- Форма нового вимірювання ----------
+.measure-form {
+  @include m.surface;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+  margin-top: v.$space-lg;
+  padding: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+    font-size: 17px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-xs;
+    font-size: v.$font-size-sm;
+  }
+
+  select,
+  input {
+    width: 100%;
+    padding: v.$space-sm 10px;
+    border: 1px solid v.$color-input-border;
+    border-radius: v.$radius;
+    background: v.$color-white;
+  }
+
+  &__submit {
+    margin-top: 0;
+  }
+
+  &__message {
+    grid-column: 1 / -1;
+    min-height: 1.5em;
+    margin: 0;
+    color: v.$color-success;
+    font-size: v.$font-size-sm;
+  }
+
+  &__message--error {
+    color: v.$color-danger;
+  }
+}

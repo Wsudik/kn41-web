@@ -1,0 +1,54 @@
+// =========================================================
+// _base.scss — reset, body, типографіка, зображення, поля форм
+// =========================================================
+@use "variables" as v;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: v.$color-white;
+  color: v.$color-text;
+  font-family: v.$font-main;
+  font-size: v.$font-size-base;
+  line-height: 1.5;
+  overflow-wrap: break-word; // довгі слова не розширюють сторінку
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 v.$space-sm;
+}
+
+a {
+  color: inherit;
+}
+
+// max-width: 100% — захист від горизонтального переповнення
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}

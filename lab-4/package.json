@@ -1,0 +1,13 @@
+{
+  "name": "acoustic-watch-lab-4",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Акустична варта — лабораторна робота №4 (WEB-програмування, КН-41)",
+  "scripts": {
+    "sass": "sass --watch scss/main.scss:css/main.css",
+    "build": "sass --no-source-map scss/main.scss css/main.css"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Форма, щоб запропонувати місто для наступного рейтингу блогу.">
+  <meta name="author" content="Олег Єпішин">
+  <link rel="icon" href="data:,">
+  <title>Запропонувати місто — Мої 3 найкращі міста світу</title>
+</head>
+<body>
+  <header>
+    <p><a href="index.html">Мої 3 найкращі міста світу</a> — особистий блог про подорожі</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="city-lviv.html">Львів</a></li>
+        <li><a href="city-vienna.html">Відень</a></li>
+        <li><a href="city-prague.html">Прага</a></li>
+        <li><a href="form.html" aria-current="page">Запропонувати місто</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Запропонувати місто для наступного рейтингу</h1>
+    <p>Заповніть форму, і я розгляну ваше місто для наступного випуску блогу.
+       Поля, позначені зірочкою (*), обов'язкові.</p>
+
+    <form action="thanks.html" method="get">
+      <fieldset>
+        <legend>Про вас</legend>
+        <p>
+          <label for="name">Ваше ім'я *</label><br>
+          <input type="text" id="name" name="name" required minlength="2" maxlength="50" autocomplete="name" placeholder="Наприклад, Олена">
+        </p>
+        <p>
+          <label for="email">Email *</label><br>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@example.com">
+        </p>
+        <p>
+          <label for="age">Вік</label><br>
+          <input type="number" id="age" name="age" min="10" max="100">
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Місто, яке ви пропонуєте</legend>
+        <p>
+          <label for="city">Назва міста *</label><br>
+          <input type="text" id="city" name="city" required maxlength="60">
+        </p>
+        <p>
+          <label for="country">Країна *</label><br>
+          <select id="country" name="country" required>
+            <option value="">— оберіть країну —</option>
+            <optgroup label="Європа">
+              <option value="UA">Україна</option>
+              <option value="PL">Польща</option>
+              <option value="AT">Австрія</option>
+              <option value="CZ">Чехія</option>
+              <option value="IT">Італія</option>
+              <option value="FR">Франція</option>
+              <option value="ES">Іспанія</option>
+            </optgroup>
+            <optgroup label="Інші регіони">
+              <option value="JP">Японія</option>
+              <option value="US">США</option>
+              <option value="OTHER">Інша країна</option>
+            </optgroup>
+          </select>
+        </p>
+        <p>
+          <label for="visited">Коли ви там були</label><br>
+          <input type="month" id="visited" name="visited">
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Тип пропозиції *</legend>
+        <p>
+          <input type="radio" id="type-new" name="type" value="new" required checked>
+          <label for="type-new">Нове місто для рейтингу</label><br>
+          <input type="radio" id="type-replace" name="type" value="replace">
+          <label for="type-replace">Замінити одне з поточних міст</label><br>
+          <input type="radio" id="type-article" name="type" value="article">
+          <label for="type-article">Окрема стаття про місто</label>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Що найбільше цікавить у місті</legend>
+        <p>
+          <input type="checkbox" id="int-history" name="interests" value="history">
+          <label for="int-history">Історія та архітектура</label><br>
+          <input type="checkbox" id="int-food" name="interests" value="food">
+          <label for="int-food">Кухня та кав'ярні</label><br>
+          <input type="checkbox" id="int-nature" name="interests" value="nature">
+          <label for="int-nature">Природа та парки</label><br>
+          <input type="checkbox" id="int-culture" name="interests" value="culture">
+          <label for="int-culture">Музеї, театри, музика</label>
+        </p>
+      </fieldset>
+
+      <p>
+        <label for="reason">Чому варто відвідати це місто? *</label><br>
+        <textarea id="reason" name="reason" rows="6" cols="60" required minlength="20" maxlength="1000" placeholder="Кілька речень про ваші враження"></textarea>
+      </p>
+      <p>
+        <input type="checkbox" id="agree" name="agree" value="yes" required>
+        <label for="agree">Погоджуюся, що мою пропозицію можуть опублікувати в блозі *</label>
+      </p>
+      <p>
+        <button type="submit">Надіслати пропозицію</button>
+        <button type="reset">Очистити форму</button>
+      </p>
+    </form>
+  </main>
+
+  <footer>
+    <hr>
+    <p>Автор блогу: <strong>Олег Єпішин</strong>, студент групи КН-41, ВСП «Фаховий коледж інформаційних технологій НУ «Львівська політехніка».</p>
+    <p>Лабораторна робота №1 з дисципліни «WEB-програмування», 2026.
+       Код проєкту: <a href="https://github.com/Wsudik/kn41-web/tree/main/lab-1">GitHub</a>.</p>
+    <p>Ілюстрації міст — векторні малюнки (SVG), створені для цього проєкту.</p>
+  </footer>
+</body>
+</html>

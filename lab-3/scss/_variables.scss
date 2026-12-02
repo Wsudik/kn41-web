@@ -1,0 +1,53 @@
+// =========================================================
+// _variables.scss — дизайн-система «Акустичної варти»
+// Усі повторювані значення зібрані тут: змінивши змінну,
+// змінюємо вигляд усієї сторінки в одному місці.
+// =========================================================
+
+// Кольори
+$color-primary: #1f8a4c;
+$color-primary-dark: #146c3a;
+$color-text: #14213d;
+$color-text-soft: #34445a;
+$color-muted: #5f6b7a;
+$color-footer: #263746;
+$color-footer-text: #c4d0db;
+$color-surface: #f4f8fb;
+$color-white: #ffffff;
+$color-border: #d6e2ec;
+$color-input-border: #c3d0dc;
+$color-table-head: #e8eff5;
+$color-success: #188a45;
+$color-success-bg: #dff3e6;
+$color-warning: #d98a00;
+$color-warning-bg: #fff3d6;
+$color-danger: #e53935;
+$color-danger-dark: #b71c1c;
+$color-danger-bg: #fdecec;
+
+// Відступи
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 40px;
+
+// Розміри
+$container-max: 1040px;
+$container-gutter: 32px; // сумарний бічний відступ контейнера на mobile
+$radius: 6px;
+$radius-pill: 999px;
+
+// Типографіка
+$font-main: "Segoe UI", Roboto, Arial, sans-serif;
+$font-size-base: 16px;
+$font-size-sm: 14px;
+$font-size-xs: 12px;
+
+// Breakpoints (Mobile First: min-width)
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+
+// Анімації
+$transition-fast: 0.2s ease;
+$transition: 0.25s ease;

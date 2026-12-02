@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-labelledby="t">
+<title id="t">Прага: Карлів міст через Влтаву, Празький град і Тинський храм</title>
+<defs><pattern id="win" width="13" height="18" patternUnits="userSpaceOnUse" x="0" y="0"><rect width="6" height="9" fill="#fff3c4" opacity=".75"/></pattern><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a6a6"/><stop offset="1" stop-color="#fde3d0"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#sky)"/>
+<circle cx="690" cy="80" r="34" fill="#fffbe0" opacity=".9"/>
+<path d="M0 230 Q200 170 430 215 L430 300 L0 300 Z" fill="#6c8a5a"/>
+<rect x="60" y="180" width="300" height="45" fill="#efe6d2" stroke="#7a6d55" stroke-width="2"/>
+<rect x="70" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="90" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="110" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="130" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="150" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="170" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="190" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="210" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="230" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="250" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="270" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="290" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="310" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="330" y="190" width="8" height="12" fill="#7d93a8"/>
+<rect x="190" y="110" width="70" height="75" fill="#8d8a7f"/>
+<polygon points="200,110 210,45 220,110" fill="#6a675d"/><polygon points="230,110 240,45 250,110" fill="#6a675d"/>
+<rect x="265" y="95" width="26" height="90" fill="#8d8a7f"/><path d="M265 95 Q278 60 291 95 Z" fill="#3f7a5c"/>
+<rect x="560" y="150" width="40" height="150" fill="#6b5c4a"/>
+<polygon points="556,150 580,60 604,150" fill="#2f2b26"/>
+<polygon points="554,150 564,115 574,150" fill="#2f2b26"/>
+<polygon points="590,150 600,115 610,150" fill="#2f2b26"/>
+<rect x="640" y="150" width="40" height="150" fill="#6b5c4a"/>
+<polygon points="636,150 660,60 684,150" fill="#2f2b26"/>
+<polygon points="634,150 644,115 654,150" fill="#2f2b26"/>
+<polygon points="670,150 680,115 690,150" fill="#2f2b26"/>
+<rect x="560" y="210" width="120" height="90" fill="#7a6a55"/>
+<rect x="430" y="224" width="39" height="76" fill="#f0d9b5"/>
+<polygon points="427,224 449.5,199 472,224" fill="#b0472f"/>
+<rect x="437" y="236" width="25" height="54" fill="url(#win)"/>
+<rect x="471" y="210" width="47" height="90" fill="#f0d9b5"/>
+<polygon points="468,210 494.5,192 521,210" fill="#b0472f"/>
+<rect x="478" y="222" width="33" height="68" fill="url(#win)"/>
+<rect x="520" y="237" width="49" height="63" fill="#f0d9b5"/>
+<polygon points="517,237 544.5,211 572,237" fill="#b0472f"/>
+<rect x="527" y="249" width="35" height="41" fill="url(#win)"/>
+<rect x="690" y="232" width="63" height="68" fill="#f3e1c4"/>
+<polygon points="687,232 721.5,217 756,232" fill="#b0472f"/>
+<rect x="697" y="244" width="49" height="46" fill="url(#win)"/>
+<rect x="755" y="213" width="34" height="87" fill="#f3e1c4"/>
+<polygon points="752,213 772.0,195 792,213" fill="#b0472f"/>
+<rect x="762" y="225" width="20" height="65" fill="url(#win)"/>
+<rect x="791" y="226" width="47" height="74" fill="#f3e1c4"/>
+<polygon points="788,226 814.5,204 841,226" fill="#b0472f"/>
+<rect x="798" y="238" width="33" height="52" fill="url(#win)"/>
+<rect x="0" y="300" width="800" height="150" fill="#5f8fb0"/>
+<rect x="0" y="292" width="800" height="16" fill="#8b7d6b"/>
+<path d="M10 308 h80 v60 q-40 -55 -80 0 z" fill="#8b7d6b"/>
+<path d="M90 308 h20 v70 h-20 z" fill="#7a6d5d"/>
+<path d="M110 308 h80 v60 q-40 -55 -80 0 z" fill="#8b7d6b"/>
+<path d="M190 308 h20 v70 h-20 z" fill="#7a6d5d"/>
+<path d="M210 308 h80 v60 q-40 -55 -80 0 z" fill="#8b7d6b"/>
+<path d="M290 308 h20 v70 h-20 z" fill="#7a6d5d"/>
+<path d="M310 308 h80 v60 q-40 -55 -80 0 z" fill="#8b7d6b"/>
+<path d="M390 308 h20 v70 h-20 z" fill="#7a6d5d"/>
+<path d="M410 308 h80 v60 q-40 -55 -80 0 z" fill="#8b7d6b"/>
+<path d="M490 308 h20 v70 h-20 z" fill="#7a6d5d"/>
+<path d="M510 308 h80 v60 q-40 -55 -80 0 z" fill="#8b7d6b"/>
+<path d="M590 308 h20 v70 h-20 z" fill="#7a6d5d"/>
+<path d="M610 308 h80 v60 q-40 -55 -80 0 z" fill="#8b7d6b"/>
+<path d="M690 308 h20 v70 h-20 z" fill="#7a6d5d"/>
+<path d="M710 308 h80 v60 q-40 -55 -80 0 z" fill="#8b7d6b"/>
+<path d="M790 308 h20 v70 h-20 z" fill="#7a6d5d"/>
+<rect x="60" y="272" width="6" height="20" fill="#3a3530"/><circle cx="63" cy="268" r="5" fill="#3a3530"/>
+<rect x="210" y="272" width="6" height="20" fill="#3a3530"/><circle cx="213" cy="268" r="5" fill="#3a3530"/>
+<rect x="360" y="272" width="6" height="20" fill="#3a3530"/><circle cx="363" cy="268" r="5" fill="#3a3530"/>
+<rect x="510" y="272" width="6" height="20" fill="#3a3530"/><circle cx="513" cy="268" r="5" fill="#3a3530"/>
+<rect x="660" y="272" width="6" height="20" fill="#3a3530"/><circle cx="663" cy="268" r="5" fill="#3a3530"/>
+<polygon points="770,292 770,190 800,190 800,292" fill="#5a5048"/><polygon points="765,190 785,150 805,190" fill="#2f2b26"/>
+<path d="M0 392 q50 -6 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#8fb6d1" stroke-width="2" opacity=".6"/>
+<path d="M0 406 q50 -6 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#8fb6d1" stroke-width="2" opacity=".6"/>
+<path d="M0 420 q50 -6 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#8fb6d1" stroke-width="2" opacity=".6"/>
+<path d="M0 434 q50 -6 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="none" stroke="#8fb6d1" stroke-width="2" opacity=".6"/>
+<text x="24" y="436" font-family="Georgia,serif" font-size="30" fill="#fff">Прага</text>
+</svg>

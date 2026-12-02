@@ -1,0 +1,329 @@
+// =========================================================
+// _components.scss — логотип, навігація, кнопки, картки,
+// бейджі, попередження, таблиця, поля форми
+// =========================================================
+@use "sass:color";
+@use "variables" as v;
+@use "mixins" as m;
+
+// ---------- Логотип ----------
+.logo {
+  &__title {
+    display: block;
+    color: v.$color-text;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  &__slogan {
+    margin: 0;
+    color: v.$color-muted;
+    font-size: 13px;
+  }
+}
+
+// ---------- Навігація ----------
+.nav__link {
+  padding: v.$space-xs 2px;
+  border-bottom: 2px solid transparent;
+  color: v.$color-text;
+  font-size: 15px;
+  text-decoration: none;
+  transition: color v.$transition-fast, border-color v.$transition-fast;
+
+  &:hover,
+  &--active {
+    border-bottom-color: v.$color-primary;
+    color: v.$color-primary;
+  }
+}
+
+// ---------- Hero: адаптивна типографіка ----------
+.hero {
+  &__title {
+    margin-bottom: v.$space-md;
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+  }
+
+  &__text {
+    margin: 0;
+    color: v.$color-text-soft;
+  }
+}
+
+// ---------- Кнопка ----------
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: v.$space-lg;
+  padding: 12px v.$space-lg;
+  border: 0;
+  border-radius: v.$radius;
+  background: v.$color-primary;
+  color: v.$color-white;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color v.$transition, transform v.$transition;
+
+  &:hover {
+    background: v.$color-primary-dark;
+    transform: translateY(-2px);
+  }
+}
+
+// ---------- Заголовки секцій ----------
+.section {
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: v.$space-sm;
+    margin-bottom: v.$space-md;
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+  }
+
+  &__lead {
+    color: v.$color-muted;
+    font-size: v.$font-size-sm;
+  }
+}
+
+.sensor-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 3px solid v.$color-primary;
+  border-radius: 3px;
+  transform: rotate(45deg) scale(0.9);
+  transition: transform 0.4s ease;
+}
+
+// ---------- Картки ----------
+.card {
+  @include m.surface;
+  display: flex;               // внутрішня структура картки — Flexbox
+  flex-direction: column;
+  padding: v.$space-md;
+  font-size: v.$font-size-sm;
+  transition: box-shadow v.$transition, transform v.$transition;
+
+  &:hover {
+    box-shadow: 0 6px 16px color.change(v.$color-text, $alpha: 0.12);
+    transform: translateY(-3px);
+  }
+
+  &__label,
+  &__note {
+    color: v.$color-muted;
+    font-size: v.$font-size-xs;
+  }
+
+  &__value {
+    font-size: 18px;
+    font-weight: 700;
+  }
+}
+
+.service-card {
+  background: v.$color-white;
+
+  &__title {
+    margin-bottom: v.$space-sm;
+    font-size: 15px;
+  }
+
+  &__text {
+    margin: 0;
+    color: v.$color-muted;
+    font-size: 13px;
+  }
+}
+
+// ---------- Бейджі ----------
+.badge {
+  align-self: flex-start;
+  padding: 2px v.$space-sm;
+  border-radius: v.$radius;
+  font-size: v.$font-size-xs;
+
+  &--ok {
+    background: v.$color-success-bg;
+    color: v.$color-success;
+  }
+}
+
+// ---------- Попередження ----------
+.warning {
+  position: relative;
+  width: 100%;
+  margin-top: v.$space-lg;
+  padding: v.$space-md;
+  border: 1px solid v.$color-danger;
+  border-radius: v.$radius;
+  background: v.$color-danger-bg;
+
+  @include m.respond-to(v.$bp-tablet) {
+    padding-right: 120px;
+  }
+
+  &__badge {
+    display: inline-block;
+    margin-bottom: v.$space-sm;
+    padding: v.$space-xs 10px;
+    border-radius: v.$radius-pill;
+    background: v.$color-danger;
+    color: v.$color-white;
+    font-size: 13px;
+    font-weight: 700;
+
+    @include m.respond-to(v.$bp-tablet) {
+      position: absolute;
+      top: v.$space-md;
+      right: v.$space-md;
+      margin: 0;
+    }
+  }
+
+  // Конфлікт правил із ЛР2 збережено: #warning h2 (1,0,1) сильніший за .warning__title (0,1,0)
+  &__title {
+    margin-top: 0;
+    color: v.$color-danger-dark;
+    font-size: 22px;
+  }
+
+  &__text {
+    margin: v.$space-xs 0 0;
+    font-size: v.$font-size-sm;
+  }
+}
+
+#warning h2 {
+  color: v.$color-danger;
+}
+
+// ---------- Таблиця: прокрутка всередині контейнера ----------
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  @include m.surface(v.$color-white);
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: v.$font-size-sm;
+
+  th,
+  td {
+    padding: v.$space-sm 12px;
+    border-bottom: 1px solid v.$color-border;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    background: v.$color-table-head;
+    font-weight: 600;
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+.status {
+  color: v.$color-muted;
+
+  &--ok {
+    color: v.$color-success;
+  }
+}
+
+.status--high,
+.level--high {
+  color: v.$color-danger;
+  font-weight: 600;
+}
+
+// ---------- Поля форми ----------
+.form {
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-xs;
+    min-width: 0; // дозволяє grid-елементу стискатися без overflow
+    font-size: v.$font-size-sm;
+  }
+
+  &__label {
+    font-size: 13px;
+  }
+
+  &__submit {
+    justify-self: start;
+    margin-top: 0;
+    font-size: 15px;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: v.$space-sm 10px;
+    border: 1px solid v.$color-input-border;
+    border-radius: v.$radius;
+    background: v.$color-white;
+    color: v.$color-text;
+    font-size: v.$font-size-sm;
+
+    &:focus {
+      border-color: v.$color-primary;
+      outline: 2px solid color.change(v.$color-primary, $alpha: 0.2);
+    }
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+}
+
+.required {
+  color: v.$color-danger;
+}
+
+// ---------- Footer ----------
+.footer {
+  &__title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  &__slogan,
+  &__contacts,
+  &__copy {
+    margin-bottom: v.$space-xs;
+    color: v.$color-footer-text;
+    font-size: 13px;
+  }
+
+  &__nav a {
+    color: v.$color-white;
+    font-size: v.$font-size-sm;
+    text-decoration: none;
+    transition: color v.$transition-fast;
+
+    &:hover {
+      color: #7fd3a3;
+    }
+  }
+}
+
+a[href^="tel:"] {
+  white-space: nowrap;
+}
