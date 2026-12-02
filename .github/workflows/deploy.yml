@@ -1,0 +1,212 @@
+# Збірка всіх лабораторних «Акустичної варти» та публікація на GitHub Pages:
+#  - ЛР3–8: компіляція SCSS → CSS (Sass), ЛР8: TypeScript → JavaScript
+#  - ЛР9: production build Angular-застосунку
+#  - ЛР10–11: запуск Express-сервера та перевірка REST API
+#  - скріншоти та журнали для звітів (Playwright)
+name: Build labs and deploy GitHub Pages
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # щоб зберегти в репозиторії згенеровані css/main.css і package-lock.json
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NG_CLI_ANALYTICS: "false"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: node -v / npm -v
+        run: |
+          mkdir -p _logs
+          { echo "\$ node -v"; node -v; echo "\$ npm -v"; npm -v; } | tee _logs/node-version.txt
+
+      # ---------- ЛР3–8: SCSS → CSS ----------
+      - name: Compile SCSS (labs 3–8)
+        run: |
+          npm install -g sass@1 > /dev/null
+          {
+            echo "\$ sass --version"; sass --version
+            for n in 3 4 5 6 7 8; do
+              echo "\$ sass --no-source-map lab-$n/scss/main.scss lab-$n/css/main.css"
+              sass --no-source-map lab-$n/scss/main.scss lab-$n/css/main.css
+              echo "  → lab-$n/css/main.css: $(wc -l < lab-$n/css/main.css) рядків"
+            done
+          } 2>&1 | tee _logs/sass.txt
+
+      # ---------- ЛР8: TypeScript ----------
+      - name: TypeScript (lab 8)
+        working-directory: lab-8
+        run: |
+          npm install > /dev/null
+          {
+            echo "\$ npx tsc --version"; npx tsc --version
+            echo "\$ npx tsc"; npx tsc && echo "  → dist/sensors.js створено ($(wc -l < dist/sensors.js) рядків)"
+          } 2>&1 | tee ../_logs/tsc.txt
+
+      # ---------- ЛР9: Angular ----------
+      - name: "Lab 9: install dependencies"
+        working-directory: lab9/acoustic-watch
+        run: npm install
+
+      - name: "Lab 9: ng version"
+        working-directory: lab9/acoustic-watch
+        run: |
+          mkdir -p ../logs
+          npx ng version 2>&1 | tee ../logs/ng-version.txt
+
+      - name: "Lab 9: ng build"
+        working-directory: lab9/acoustic-watch
+        run: npx ng build --base-href ./ 2>&1 | tee ../logs/ng-build.txt
+
+      - name: "Lab 9: files in dist"
+        working-directory: lab9/acoustic-watch
+        run: |
+          ls -la dist/acoustic-watch/browser | tee ../logs/dist-listing.txt
+          cat dist/acoustic-watch/browser/index.html | tee ../logs/index-html.txt
+
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw
+          npm init -y > /dev/null
+          npm install playwright@1 > /dev/null
+          npx playwright install --with-deps chromium > /dev/null
+
+      - name: "Lab 9: screenshots of production build (http-server)"
+        working-directory: lab9/acoustic-watch
+        run: |
+          npx -y http-server dist/acoustic-watch/browser -p 8080 -s &
+          cd ../tools
+          ln -sfn /tmp/pw/node_modules node_modules
+          sleep 2
+          node screenshots.mjs ../report ../logs
+
+      # ---------- ЛР10–11: Express REST API ----------
+      - name: "Labs 10–11: npm install + start server"
+        working-directory: acoustic-watch-server
+        run: |
+          npm install 2>&1 | tail -3
+          npm ls express | tee ../_logs/npm-ls.txt
+          (npm start > ../_logs/server-start.txt 2>&1 &)
+          sleep 2
+          cat ../_logs/server-start.txt
+
+      - name: "Lab 10: GET routes"
+        run: |
+          B=http://localhost:3000
+          {
+            for p in / /api/sensors /api/sensors/1 /api/sensors/999 /api/sensors/active /api/districts "/api/districts/%D0%A1%D0%B8%D1%85%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9"; do
+              echo "\$ curl -s -w ' [HTTP %{http_code}]' $B$p"
+              curl -s -w ' [HTTP %{http_code}]\n' "$B$p"
+              echo
+            done
+          } | tee _logs/lab10-requests.txt
+
+      - name: "Lab 11: CRUD requests"
+        run: |
+          B=http://localhost:3000/api/sensors
+          J='Content-Type: application/json'
+          {
+            echo '$ curl -i -X POST .../api/sensors -d {"name":"Сенсор Парк","district":"Галицький","noiseLevel":54,"status":"active"}'
+            curl -si -X POST $B -H "$J" -d '{"name":"Сенсор Парк","district":"Галицький","noiseLevel":54,"status":"active"}' | grep -E '^HTTP|^\{'
+            echo; echo '$ curl -i -X PUT .../api/sensors/6 -d {"name":"Сенсор Парк Оновлений","district":"Личаківський","noiseLevel":63,"status":"inactive"}'
+            curl -si -X PUT $B/6 -H "$J" -d '{"name":"Сенсор Парк Оновлений","district":"Личаківський","noiseLevel":63,"status":"inactive"}' | grep -E '^HTTP|^\{'
+            echo; echo '$ curl -i -X DELETE .../api/sensors/6'
+            curl -si -X DELETE $B/6 | grep -E '^HTTP'
+            echo; echo '$ curl -i .../api/sensors/6'
+            curl -si $B/6 | grep -E '^HTTP|^\{'
+            echo; echo '$ curl -i ".../api/sensors?status=active&district=Сихівський"'
+            curl -si "$B?status=active&district=%D0%A1%D0%B8%D1%85%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9" | grep -E '^HTTP|^\['
+            echo; echo '$ curl -i .../api/sensors/stats'
+            curl -si $B/stats | grep -E '^HTTP|^\{'
+          } | tee _logs/lab11-requests.txt
+
+      - name: "Lab 11: npm run check (21 перевірка)"
+        working-directory: acoustic-watch-server
+        run: npm run check 2>&1 | tee ../_logs/api-check.txt; test ${PIPESTATUS[0]} -eq 0
+
+      # ---------- Перевірка розгорнутого API на Render ----------
+      - name: "Labs 10–11: deployed API on Render"
+        continue-on-error: true
+        env:
+          RENDER_URL: https://acoustic-watch-server-wd2l.onrender.com
+        run: |
+          curl -s -m 90 -o /dev/null "$RENDER_URL/" || true   # «розбудити» free-інстанс
+          {
+            for p in / /api/sensors/1 /api/sensors/999 /api/sensors/stats; do
+              echo "\$ curl -s -w ' [HTTP %{http_code}]' $RENDER_URL$p"
+              curl -s -m 60 -w ' [HTTP %{http_code}]\n' "$RENDER_URL$p"
+              echo
+            done
+          } | tee _logs/render-requests.txt
+          cd acoustic-watch-server && BASE_URL=$RENDER_URL npm run check 2>&1 | tee ../_logs/api-check-render.txt
+
+      # ---------- Скріншоти ЛР1–8, 10–11 ----------
+      - name: Screenshots for reports (labs 1–8, 10–11)
+        run: |
+          npx -y http-server . -p 8090 -s -c-1 &
+          ln -sfn /tmp/pw/node_modules node_modules
+          sleep 2
+          node tools/screenshots-labs.mjs _report _logs http://127.0.0.1:8090
+          rm node_modules
+
+      # ---------- Зберегти згенеровані файли в репозиторії ----------
+      - name: Commit compiled CSS and package-lock.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add lab-*/css/main.css lab-8/dist acoustic-watch-server/package-lock.json
+          if git diff --cached --quiet; then
+            echo "Немає змін у згенерованих файлах"
+          else
+            git commit -m "CI: скомпільовані css/main.css (Sass) та package-lock.json [skip ci]"
+            git push || echo "::warning::Не вдалося зберегти згенеровані файли в репозиторії"
+          fi
+
+      # ---------- Сайт GitHub Pages ----------
+      - name: Prepare GitHub Pages site
+        run: |
+          SITE=_site
+          mkdir -p $SITE/lab9/dist/acoustic-watch $SITE/logs
+          for n in 1 2 3 4 5 6 7 8; do
+            mkdir -p $SITE/lab-$n
+            rsync -a --exclude node_modules --exclude 'package*.json' --exclude tsconfig.json --exclude README.md lab-$n/ $SITE/lab-$n/
+          done
+          for d in _report/*/; do n=$(basename $d); mkdir -p $SITE/$n/report; cp -r $d. $SITE/$n/report/; done
+          cp -r _logs/. $SITE/logs/
+          cp -r lab9/acoustic-watch/dist/acoustic-watch/browser $SITE/lab9/dist/acoustic-watch/
+          cp -r lab9/report $SITE/lab9/report
+          cp -r lab9/logs $SITE/lab9/logs
+          cp tools/pages-index.html $SITE/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

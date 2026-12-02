@@ -1,0 +1,17 @@
+{
+  "name": "acoustic-watch-lab-8",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Акустична варта — лабораторна робота №8: дані з API на TypeScript",
+  "scripts": {
+    "sass": "sass --watch scss/main.scss:css/main.css",
+    "build:css": "sass --no-source-map scss/main.scss css/main.css",
+    "build:ts": "tsc",
+    "watch:ts": "tsc --watch",
+    "build": "npm run build:css && npm run build:ts"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0",
+    "typescript": "^7.0.0"
+  }
+}

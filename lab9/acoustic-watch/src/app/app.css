@@ -1,0 +1,79 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px 40px;
+}
+
+h1 {
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  margin-top: 0;
+  color: #667085;
+}
+
+.sensor-form {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  margin: 24px 0;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+}
+
+.sensor-form input {
+  padding: 10px 12px;
+  border: 1px solid #b8c0cc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #1769aa;
+  color: white;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+.sensor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.sensor-card {
+  padding: 18px;
+  border: 1px solid #d0d5dd;
+  border-left: 6px solid #12b76a;
+  border-radius: 10px;
+  background: white;
+}
+
+.sensor-card.inactive {
+  opacity: 0.55;
+  background: #f2f4f7;
+  border-left-color: #98a2b3;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.delete-button {
+  background: #b42318;
+}
